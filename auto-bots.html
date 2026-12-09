@@ -42,7 +42,7 @@
 
 <h2>Two defenses</h2>
 
-<p>We recreated the Decepticon attack as described, then built two countermeasures that manipulate GPU kernel execution to corrupt the signal the attack depends on. They take opposite approaches.</p>
+<p>We recreated the parent-model identification step of the Decepticon attack — kernel traces from eight pre-trained transformer models, rendered as images and classified by a ResNet18 — then built two countermeasures that manipulate GPU kernel execution to corrupt the signal the attack depends on. They take opposite approaches.</p>
 
 <h3>Constant-load padding</h3>
 <p>Maintain a continuous stream of short, busy workloads alongside the real inference. The genuine kernel executions are still there, but they're buried in manufactured activity, and every model's execution profile is forced toward the same uniform shape. If all fingerprints look alike, none of them identifies anything.</p>
@@ -52,7 +52,7 @@
 
 <h2>What it cost</h2>
 
-<p>We measured both against the recreated attack on a BERT-base victim, recording median inference latency and how often the attack correctly identified the parent model.</p>
+<p>We measured both across eight pre-trained Hugging Face models (BERT-base cased and uncased, RoBERTa, DistilBERT, GPT-2, XLNet, ELECTRA and T5-small), recording median GPU latency averaged over the eight models and how often the classifier identified the correct model.</p>
 
 <table>
   <thead>
@@ -76,7 +76,7 @@
       <td>Constant-load</td>
       <td>2,026.72 ms</td>
       <td>6.6×</td>
-      <td>9.6%</td>
+      <td>9.70%</td>
       <td>40.3%</td>
     </tr>
     <tr>
@@ -89,15 +89,15 @@
   </tbody>
 </table>
 
-<p class="caption">Attack top-1 and top-3 are the rates at which Decepticon placed the correct parent model first, or within its first three guesses.</p>
+<p class="caption">Attack top-1 and top-3 are the rates at which the fingerprint classifier placed the correct model first, or within its first three guesses.</p>
 
 <h2>Reading the result</h2>
 
 <p>Neither defense is a solution, and that's the finding worth stating plainly.</p>
 
-<p>Constant-load padding does what it was built to do — it takes the attack from near-certain identification down to below ten percent, which is worse than guessing among a handful of candidates. But a <strong>6.6× slowdown</strong> is not a cost any production inference service would absorb. It's a demonstration that the fingerprint can be destroyed, not a deployable mitigation.</p>
+<p>Constant-load padding does what it was built to do — it takes the attack from near-certain identification down to 9.7% top-1. But a <strong>6.6× slowdown</strong> is not a cost any production inference service would absorb. It's a demonstration that the fingerprint can be destroyed, not a deployable mitigation.</p>
 
-<p>Jitter is the practical one. A <strong>33% overhead</strong> is within the range a security-conscious deployment might accept, and it cuts identification by a third. But 61% top-1 still means the attacker is right more often than not, and 75% top-3 means they can usually narrow the field to three candidates. That's meaningful leakage.</p>
+<p>Jitter is the practical one. A <strong>33% overhead</strong> is within the range a security-conscious deployment might accept, and it cuts top-1 identification from 95% to 61.1%. But 61.1% top-1 still means the attacker is right more often than not, and 75% top-3 means they can usually narrow the field to three candidates. That's meaningful leakage.</p>
 
 <div class="callout">
   <p>The two defenses bracket a design space rather than closing it. The interesting question is what sits between them — whether a defense that adapts its noise to the observed workload can reach constant-load's suppression at something closer to jitter's cost.</p>
@@ -107,9 +107,9 @@
 
 <h2>Context</h2>
 
-<p>This work grew out of a literature survey of transformer security that I first-authored during the same apprenticeship, which mapped adversarial attacks onto machine-learning pipeline phases and adversary knowledge levels. Writing it is what surfaced the gap: hardware and side-channel defenses were consistently underexplored relative to input-level ones, and almost nobody was quantifying what those defenses cost.</p>
+<p>Alongside this work, during the same apprenticeship, I was first-listed author, with John Ramos and Dr. Amin Malek, of a draft literature survey of transformers and adversarial machine learning. It maps adversarial attacks onto machine-learning pipeline phases and adversary knowledge levels, and names two directions for future work: comparing hardware-oriented attacks and defenses with software-level threats, and quantifying the performance costs of robust defenses.</p>
 
-<p>Presented at the CV PATH speed research presentations (Bakersfield College, CSUB, and UC Merced) in September 2025, and as an invited seminar talk at CSUB. <a href="files/AutoBOTS_Poster.pdf">The poster is here.</a></p>
+<p>Presented at the CV PATH Speed Research Presentations (BC, CSUB and UC Merced) on September 12, 2025, and as an invited seminar talk at CSUB. <a href="files/AutoBOTS_Poster.pdf">The poster is here.</a></p>
 
 </div>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What a straight line hides — Tom Regpala</title>
-<meta name="description" content="Two new diagnostics for air pollution exposure inequality, and evidence that EPA monitor placement reverses the measured pollution–income trend.">
+<meta name="description" content="Two new diagnostics for air pollution exposure inequality, and evidence that EPA monitor placement reverses the sign of the measured PM2.5 pollution–income gradient.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 
 <div class="project-head">
   <h1>What a straight line hides</h1>
-  <p class="byline">Tom Regpala, Edgar Palafox, Anjana Yatawara</p>
+  <p class="byline">Tom Regpala, Eric Palafox, Anjana Yatawara</p>
   <p class="venue">Atmospheric Environment: X, 2026 · 24 years · four pollutants</p>
 </div>
 
@@ -50,17 +50,17 @@
 
 <p>Any study like this inherits a sampling problem that is rarely stated plainly: the EPA does not monitor everywhere. Regulatory monitors sit where regulation requires them, which is not a random sample of where people live. Counties without monitors are simply absent from most analyses.</p>
 
-<p>For PM2.5 we closed that gap with a hybrid panel — monitor measurements where they exist, and population-weighted satellite-derived estimates from the WUSTL Atmospheric Composition Analysis Group product everywhere else. That extends coverage to 44 contiguous states. The other three criteria pollutants have no comparable satellite product, so NO₂, O₃, and SO₂ run on monitor-equipped county panels covering 17, 36, and 22 states respectively.</p>
+<p>For PM2.5 we closed that gap with a hybrid panel — monitor measurements where they exist, and population-weighted satellite-derived estimates from the WUSTL Atmospheric Composition Analysis Group product everywhere else. That extends coverage to 44 contiguous states. NO₂, O₃, and SO₂ run on monitor-equipped county panels covering 17, 36, and 22 states respectively.</p>
 
 <h2>The result that matters</h2>
 
 <div class="callout">
-  <p>Restricting the analysis to monitored counties doesn't just shrink the sample. It reverses the direction of the measured pollution–income trend relative to the full population.</p>
+  <p>For PM2.5, restricting the analysis to monitored counties doesn't just shrink the sample. It reverses the sign of the measured pollution–income gradient relative to the full population (RII +0.074 versus −0.048).</p>
 </div>
 
 <p>This is the finding with consequences beyond the paper. It means a body of work resting on monitor-only panels may be reporting a gradient with the wrong sign — not merely an imprecise estimate, but an inverted one. And because the reversal comes from where monitors are placed rather than from any modeling choice, it isn't fixable by better statistics on the same data.</p>
 
-<p>Alongside the two new diagnostics we computed six established between-stratum measures — the slope and relative indices of inequality, the relative concentration index, between-group variance, the Theil index, and mean log deviation — with bootstrapped confidence intervals, and fit cross-state temporal trends using Newey-West standard errors to handle serial correlation across the 24-year panel.</p>
+<p>Alongside the two new diagnostics we computed six established between-stratum measures — the slope and relative indices of inequality, the relative concentration index, between-group variance, the Theil index, and mean log deviation — with a 1000-replicate county-resample bootstrap (95% percentile intervals for the SII, RII and MGR), and fit cross-state temporal trends using Newey-West standard errors to handle serial correlation across the 24-year panel.</p>
 
 <h2>Limits</h2>
 
@@ -68,7 +68,7 @@
 
 <h2>Code</h2>
 
-<p>I built the analysis pipeline in R — a reproducible workflow that pulls the EPA data, assembles income, population, state, and county records into a single panel, and generates figures and result tables for every state. It also writes diagnostic tables at each stage, flagging missing county records, gaps in the historical series, and counties that failed to match across sources, which is where a join across 24 years and several thousand counties tends to fail silently.</p>
+<p>I built an analysis pipeline in R — a reproducible workflow that pulls EPA daily monitor data, aggregates it to county-year means, joins county income and population records, and generates figures and result tables for every state. It also writes diagnostic CSVs flagging missing county records, gaps in the historical series, and counties that failed to match across sources, which is where a join across 24 years and several thousand counties tends to fail silently.</p>
 
 <p>The version of record accompanying the paper is a Python implementation maintained by Anjana Yatawara, which reproduces the manuscript panels exactly from committed derived data.</p>
 
