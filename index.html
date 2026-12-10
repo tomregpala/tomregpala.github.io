@@ -35,7 +35,7 @@
 
 <div class="hero">
   <h1>TOM REGPALA<br><span class="role">COMPUTER ENGINEER</span></h1>
-  <p class="lede">I've worked on <strong>GPU security</strong>, <strong>air pollution data analysis</strong>, and <strong>analog hardware</strong> — from CUDA-side defenses against model-extraction attacks down to the solder joints on a two-layer board.</p>
+  <p class="lede">I've worked on <strong>GPU security</strong>, <strong>air pollution data analysis</strong>, and <strong>analog hardware</strong> — from GPU-side defenses against model-extraction attacks down to the solder joints on a two-layer board.</p>
 
   <dl class="spec">
     <div>
@@ -66,13 +66,13 @@
   <article class="row">
     <div>
       <h3>Hiding a transformer from its own GPU</h3>
-      <p>The Decepticon attack (IISWC 2023) steals a model's architecture by fingerprinting GPU kernel execution — a trace fine-tuned models inherit from their pre-trained parent. We recreated the attack's model-identification step and built two CUDA-side defenses against it. Constant-load padding cuts the attack's identification rate from 95% to 9.7% but costs a 6.6× slowdown; jitter scheduling costs 33% overhead and still cuts it to 61.1%. Together they bracket a security-performance tradeoff rather than closing it.</p>
+      <p>The Decepticon attack (IISWC 2023) steals a model's architecture by fingerprinting GPU kernel execution — a trace fine-tuned models inherit from their pre-trained parent. We recreated the attack's model-identification step and built two GPU-side defenses against it in PyTorch, using extra CUDA streams and timed GPU sleep kernels. Constant-load padding cuts the attack's identification rate from 95% to 9.7% but costs a 6.6× slowdown; jitter scheduling costs 33% overhead and still cuts it to 61.1%. Together they bracket a security-performance tradeoff rather than closing it.</p>
       <div class="links">
         <a href="auto-bots.html">Read the write-up</a>
       </div>
     </div>
     <div class="aside">
-      <span>CUDA, GPU security</span>
+      <span>PyTorch, CUDA streams, GPU security</span>
       <span>2025</span>
       <span>CSUB research</span>
     </div>
@@ -134,7 +134,7 @@
     <div>
       <h3>Undergraduate research assistant</h3>
       <p class="org">CSU Bakersfield</p>
-      <p>Built an analysis pipeline in R for the air quality study and implemented the CUDA extraction defenses. Presented the GPU benchmark results as an invited speaker at Summer Research in Artificial Intelligence: From Secure to Local LLMs.</p>
+      <p>Built an analysis pipeline in R for the air quality study and implemented the GPU-side extraction defenses in PyTorch. Presented the GPU benchmark results as an invited speaker at Summer Research in Artificial Intelligence: From Secure to Local LLMs.</p>
     </div>
     <div class="aside">May 2024 – Aug 2025</div>
   </article>
