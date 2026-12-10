@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tom Regpala — Computer Engineer</title>
-<meta name="description" content="Computer engineer working across GPU security, large-scale measurement, and analog hardware. Published in Atmospheric Environment: X.">
+<meta name="description" content="B.S. Computer Engineering (CSU Bakersfield). Research and projects in GPU security, air pollution data analysis, and analog hardware. Published in Atmospheric Environment: X.">
 
 <meta property="og:title" content="Tom Regpala — Computer Engineer">
-<meta property="og:description" content="GPU security, large-scale measurement, and analog hardware.">
+<meta property="og:description" content="GPU security, air pollution data analysis, and analog hardware.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tomregpala.github.io">
 
@@ -35,7 +35,7 @@
 
 <div class="hero">
   <h1>TOM REGPALA<br><span class="role">COMPUTER ENGINEER</span></h1>
-  <p class="lede">I work on <strong>GPU security</strong>, <strong>large-scale measurement</strong>, and <strong>analog hardware</strong> — from CUDA-side defenses against model-extraction attacks down to the solder joints on a two-layer board.</p>
+  <p class="lede">I've worked on <strong>GPU security</strong>, <strong>air pollution data analysis</strong>, and <strong>analog hardware</strong> — from CUDA-side defenses against model-extraction attacks down to the solder joints on a two-layer board.</p>
 
   <dl class="spec">
     <div>
@@ -66,14 +66,14 @@
   <article class="row">
     <div>
       <h3>Hiding a transformer from its own GPU</h3>
-      <p>The Decepticon attack (IISWC 2023) steals a model's architecture by fingerprinting GPU kernel execution — a trace fine-tuned models inherit from their pre-trained parent. We recreated the attack and built two CUDA-side defenses against it. Constant-load padding cuts the attack's identification rate from 95% to under 10% but costs a 6.6× slowdown; jitter scheduling costs 33% overhead and still cuts it to 61%. Together they bracket a security-performance tradeoff rather than closing it.</p>
+      <p>The Decepticon attack (IISWC 2023) steals a model's architecture by fingerprinting GPU kernel execution — a trace fine-tuned models inherit from their pre-trained parent. We recreated the attack's model-identification step and built two CUDA-side defenses against it. Constant-load padding cuts the attack's identification rate from 95% to 9.7% but costs a 6.6× slowdown; jitter scheduling costs 33% overhead and still cuts it to 61.1%. Together they bracket a security-performance tradeoff rather than closing it.</p>
       <div class="links">
         <a href="auto-bots.html">Read the write-up</a>
       </div>
     </div>
     <div class="aside">
       <span>CUDA, GPU security</span>
-      <span>2024–2025</span>
+      <span>2025</span>
       <span>CSUB research</span>
     </div>
   </article>
@@ -82,7 +82,7 @@
     <div>
       <span class="flag">Peer-reviewed</span>
       <h3>Air pollution exposure inequality across U.S. income and racial groups</h3>
-      <p>First-author study introducing two dimensionless diagnostics — the Middle-Group Residual and Within-Stratum Slope Heterogeneity — that recover structure the standard slope index of inequality discards. Built on 24 years of EPA monitor readings for four criteria pollutants, with PM2.5 extended across 44 states by fusing regulatory monitors with population-weighted satellite estimates. The analysis also shows that where the EPA places its sensors biases national estimates enough to reverse the direction of the measured pollution–income trend.</p>
+      <p>First-listed author (with equal contribution) of a study introducing two dimensionless diagnostics — the Middle-Group Residual and Within-Stratum Slope Heterogeneity — that recover structure the standard slope index of inequality discards. Built on 24 years of EPA monitor readings for four criteria pollutants, with PM2.5 extended across 44 states by fusing regulatory monitors with population-weighted satellite estimates. The analysis also shows that EPA monitor siting reverses the sign of the measured PM2.5 pollution–income gradient: RII +0.074 in monitor-equipped counties versus −0.048 across the full county sample.</p>
       <div class="links">
         <a href="pollution.html">Read the write-up</a>
         <a href="https://doi.org/10.1016/j.aeaoa.2026.100492">Read the paper</a>
@@ -101,7 +101,7 @@
   <article class="row">
     <div>
       <h3>Fitting a noise-gated distortion circuit into a 1590B</h3>
-      <p>A two-layer PCB implementation of a JFET-gated guitar distortion circuit from Almqvist and Nordberg's 2019 thesis, reworked from a bench-sized layout into the 86.5 × 54.5 mm footprint of a standard stompbox enclosure — jack-supported mounting, pot connections ordered to match the panel so the harness runs straight. The populated board didn't work: tone and volume passed signal, distortion and gate didn't. I traced it to four design-side faults, including reversed supply pins on both TL061s from a mirrored symbol and an RC4558 power unit that was never placed, and documented each with its fix. The surrounding senior project also covered a modular controller for power and signal routing across a pedalboard.</p>
+      <p>A two-layer PCB implementation of a JFET-gated guitar distortion circuit from Almqvist and Nordberg's 2019 thesis, reworked from a bench-sized layout into the 87.0 × 55.0 mm footprint of a standard stompbox enclosure — jack-supported mounting, pot connections ordered to match the panel so the harness runs straight. The populated board didn't work: tone and volume passed signal, distortion and gate didn't. I traced it to four design-side faults, including reversed supply pins on both TL061s from a mirrored symbol and an RC4558 power unit that was never placed, and documented each with its fix. The surrounding two-person senior project also covered a modular controller for power and signal routing, which was my teammate Martin Caballero's part.</p>
       <div class="links">
         <a href="pedal.html">Read the write-up</a>
         <a href="https://github.com/tomregpala/seniorProj-distortion-pedal">Repository</a>
@@ -109,7 +109,7 @@
       </div>
     </div>
     <div class="aside">
-      <span>KiCad, LiveSPICE</span>
+      <span>KiCad</span>
       <span>2024–2025</span>
       <span>Senior design</span>
     </div>
@@ -134,14 +134,14 @@
     <div>
       <h3>Undergraduate research assistant</h3>
       <p class="org">CSU Bakersfield</p>
-      <p>Ran the full analysis pipeline for the air quality study and implemented the CUDA extraction defenses. Presented the GPU benchmark results as an invited speaker at Summer Research in Artificial Intelligence: From Secure to Local LLMs.</p>
+      <p>Built an analysis pipeline in R for the air quality study and implemented the CUDA extraction defenses. Presented the GPU benchmark results as an invited speaker at Summer Research in Artificial Intelligence: From Secure to Local LLMs.</p>
     </div>
     <div class="aside">May 2024 – Aug 2025</div>
   </article>
 
   <article class="job">
     <div>
-      <h3>IT assistant, student lead</h3>
+      <h3>IT assistant (promoted to student lead, Sep 2024)</h3>
       <p class="org">CSU Bakersfield, Information Technology Services</p>
       <p>Trained and led 20 student technicians and standardized support procedures campus-wide. Resolved 30+ tickets weekly across Windows, macOS, and VoIP for 70+ departments, and administered Active Directory policy across several thousand accounts.</p>
     </div>
@@ -152,7 +152,7 @@
     <div>
       <h3>Substitute teacher</h3>
       <p class="org">Kern High School District</p>
-      <p>Taught AP Calculus AB/BC, pre-calculus, and computer science across 19 campuses.</p>
+      <p>Delivered instruction in AP Calculus AB/BC, pre-calculus, English, and computer science across 19 campuses over 30+ days of coverage.</p>
     </div>
     <div class="aside">Nov 2025 – present</div>
   </article>
